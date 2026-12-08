@@ -34,7 +34,7 @@
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8",
     "postcss": "^8.4.49",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.5",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2"
   }
