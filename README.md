@@ -137,6 +137,33 @@ picks up edits to it automatically. No key is ever bundled — the file lives ou
 
 Regenerating icons (after replacing `assets/icon.png`): `npm run icons`.
 
+## Deploying for phone access (Render, free tier)
+
+The repo includes a `Dockerfile` (Next.js standalone server) and a `render.yaml` Blueprint.
+
+1. Push this repo to GitHub.
+2. In the [Render Dashboard](https://dashboard.render.com): **New → Blueprint**, pick the repo.
+   Render reads `render.yaml` and creates a Docker web service on the free plan.
+3. When prompted for `OPENAI_API_KEY`, paste your key. It is stored as a Render environment
+   secret — it is never in the repo and never reaches the browser.
+4. Open the `https://openchat-xxxx.onrender.com` URL it gives you. That URL works on your phone.
+
+Render's free plan sleeps after ~15 minutes idle; the first request afterwards takes ~30–60 s to
+wake. Conversations live in each browser's localStorage, so a phone and a laptop keep separate
+chats; nothing server-side persists.
+
+### Anywhere else with Docker
+
+```bash
+docker build -t openchat .
+docker run -p 3000:3000 -e OPENAI_API_KEY=sk-... openchat
+# http://localhost:3000
+```
+
+The same image works on Fly.io, Railway, a VPS, or Cloud Run — set `OPENAI_API_KEY` as a secret in
+the host's dashboard/CLI. The server listens on `$PORT` (default 3000) and `$HOSTNAME=0.0.0.0`,
+and `GET /api/health` returns `{"ok":true}` for platform health checks.
+
 ## Deploying to Freebuff Sites (optional)
 
 OpenChat also builds for Cloudflare Workers through Freebuff Sites:

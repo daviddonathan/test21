@@ -1,0 +1,21 @@
+node_modules
+.next
+release
+out
+dist
+.git
+.gitignore
+freebuff-sites-build
+.open-next
+freebuff.*
+
+# Never ship secrets in the build context.
+.env
+.env.*
+!.env.example
+
+*.log
+*.tsbuildinfo
+next-env.d.ts
+Dockerfile
+.dockerignore
