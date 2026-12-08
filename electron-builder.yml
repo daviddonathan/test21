@@ -1,0 +1,51 @@
+appId: com.openchat.app
+productName: OpenChat
+copyright: OpenChat
+
+directories:
+  output: release
+  buildResources: assets
+
+# The packaged app runs `next start` from these files, so the production
+# .next build and Next's runtime dependencies must ship with it.
+# asar is off because the Next CLI reads its build output as plain files.
+asar: false
+npmRebuild: false
+
+files:
+  - electron/**/*
+  - app/**/*
+  - components/**/*
+  - lib/**/*
+  - .next/**/*
+  - next.config.mjs
+  - package.json
+  - node_modules/**/*
+  - "!.next/cache/**/*"
+  - "!**/*.map"
+  - "!**/*.tsbuildinfo"
+
+mac:
+  target:
+    - dmg
+  category: public.app-category.productivity
+  icon: assets/icon.png
+  identity: null # no code signing
+
+win:
+  target:
+    - nsis
+  icon: assets/icon.ico
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+
+linux:
+  target:
+    - AppImage
+  category: Utility
+  icon: assets/icon.png
+  maintainer: OpenChat

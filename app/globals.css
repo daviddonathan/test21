@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+}
+
+/* Thin scrollbars everywhere. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(203 213 225) transparent;
+}
+
+.dark * {
+  scrollbar-color: rgb(51 65 85) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(203 213 225);
+  border-radius: 9999px;
+}
+
+.dark *::-webkit-scrollbar-thumb {
+  background-color: rgb(51 65 85);
+}
+
+/* Rendered markdown (no typography plugin). */
+.markdown {
+  @apply text-[15px] leading-7 text-slate-800 dark:text-slate-200;
+}
+
+.markdown > :first-child {
+  @apply mt-0;
+}
+
+.markdown > :last-child {
+  @apply mb-0;
+}
+
+.markdown > * + * {
+  @apply mt-3;
+}
+
+.markdown h1 {
+  @apply mt-5 text-xl font-semibold tracking-tight;
+}
+
+.markdown h2 {
+  @apply mt-5 text-lg font-semibold tracking-tight;
+}
+
+.markdown h3 {
+  @apply mt-4 text-base font-semibold;
+}
+
+.markdown h4 {
+  @apply mt-4 text-sm font-semibold;
+}
+
+.markdown p {
+  @apply leading-7;
+}
+
+.markdown ul {
+  @apply list-disc space-y-1 pl-5;
+}
+
+.markdown ol {
+  @apply list-decimal space-y-1 pl-5;
+}
+
+.markdown li > p {
+  @apply m-0;
+}
+
+.markdown li::marker {
+  @apply text-slate-400;
+}
+
+.markdown blockquote {
+  @apply border-l-2 border-slate-300 pl-3 italic text-slate-600 dark:border-slate-600 dark:text-slate-400;
+}
+
+.markdown a {
+  @apply text-blue-600 underline underline-offset-2 hover:text-blue-500 dark:text-blue-400;
+}
+
+.markdown strong {
+  @apply font-semibold text-slate-900 dark:text-white;
+}
+
+.markdown hr {
+  @apply my-5 border-slate-200 dark:border-slate-800;
+}
+
+.markdown table {
+  @apply my-3 block w-full overflow-x-auto border-collapse text-sm;
+}
+
+.markdown th {
+  @apply border border-slate-200 bg-slate-100 px-3 py-1.5 text-left font-semibold dark:border-slate-700 dark:bg-slate-800;
+}
+
+.markdown td {
+  @apply border border-slate-200 px-3 py-1.5 align-top dark:border-slate-700;
+}
+
+.markdown :not(pre) > code {
+  @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-slate-800 dark:bg-slate-800 dark:text-slate-100;
+}
+
+/* highlight.js tokens */
+.hljs {
+  color: #1e293b;
+}
+
+.dark .hljs {
+  color: #e2e8f0;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #64748b;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-built_in,
+.hljs-name {
+  color: #7c3aed;
+}
+
+.hljs-string,
+.hljs-attr,
+.hljs-template-tag,
+.hljs-addition {
+  color: #047857;
+}
+
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-variable,
+.hljs-attribute {
+  color: #b45309;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-title.class_,
+.hljs-title.function_ {
+  color: #1d4ed8;
+}
+
+.hljs-type,
+.hljs-class .hljs-title,
+.hljs-meta {
+  color: #0369a1;
+}
+
+.hljs-tag,
+.hljs-selector-id,
+.hljs-selector-class {
+  color: #be123c;
+}
+
+.hljs-deletion {
+  color: #dc2626;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 600;
+}
+
+.dark .hljs-comment,
+.dark .hljs-quote {
+  color: #94a3b8;
+}
+
+.dark .hljs-keyword,
+.dark .hljs-selector-tag,
+.dark .hljs-literal,
+.dark .hljs-built_in,
+.dark .hljs-name {
+  color: #c4b5fd;
+}
+
+.dark .hljs-string,
+.dark .hljs-attr,
+.dark .hljs-template-tag,
+.dark .hljs-addition {
+  color: #6ee7b7;
+}
+
+.dark .hljs-number,
+.dark .hljs-symbol,
+.dark .hljs-bullet,
+.dark .hljs-variable,
+.dark .hljs-attribute {
+  color: #fcd34d;
+}
+
+.dark .hljs-title,
+.dark .hljs-section,
+.dark .hljs-title.class_,
+.dark .hljs-title.function_ {
+  color: #93c5fd;
+}
+
+.dark .hljs-type,
+.dark .hljs-class .hljs-title,
+.dark .hljs-meta {
+  color: #7dd3fc;
+}
+
+.dark .hljs-tag,
+.dark .hljs-selector-id,
+.dark .hljs-selector-class {
+  color: #fda4af;
+}
