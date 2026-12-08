@@ -137,6 +137,20 @@ picks up edits to it automatically. No key is ever bundled — the file lives ou
 
 Regenerating icons (after replacing `assets/icon.png`): `npm run icons`.
 
+## Deploying to Freebuff Sites (optional)
+
+OpenChat also builds for Cloudflare Workers through Freebuff Sites:
+
+```bash
+npx @opennextjs/cloudflare build   # uses the freebuff.* configs Sites generates
+```
+
+Next.js is pinned to `^16.4.6`: Next 16.5.0+ crashes this adapter at runtime
+(`Dynamic require of functions-config-manifest.json`), and 15.x fails the adapter's
+support check. After the first deploy, set `OPENAI_API_KEY` under the site's
+**Secrets** so the Worker reads it server-side — the file-based flow does not apply
+on Workers.
+
 ## Project layout
 
 ```

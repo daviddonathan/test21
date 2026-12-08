@@ -51,7 +51,7 @@ export async function POST(request: Request): Promise<Response> {
   if (entry.requiresKey && !apiKey) {
     return Response.json(
       {
-        error: `No API key for ${provider.label}. Add ${entry.keyEnv} to .env.local, then restart the dev server.`,
+        error: `No API key for ${provider.label}. Add ${entry.keyEnv} to .env.local (or this deployment's environment variables), then restart.`,
       },
       { status: 400 },
     );
